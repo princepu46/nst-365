@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>NST 365 — เส้นทางสู่วันติดยศ</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--panel:#141e2b;--panel2:#192638;--line:#29384a;--gold:#e8c477;--muted:#9aa9ba;--white:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#24364b 0,#0b111a 55%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 15px 48px}.hero,.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#172638,#111a26);padding:20px;margin-bottom:15px;box-shadow:0 12px 35px #0003}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#b9c5d2}.heading{font-size:23px;font-weight:800;margin:7px 0 3px}.sub{font-size:13px;color:var(--muted)}
+.medal{font-size:28px;color:var(--gold)}.top{display:flex;justify-content:space-between;align-items:center}
+.progress{text-align:center;padding:25px 0 17px}.percent{font-size:66px;line-height:1;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}.percent small{font-size:24px}
+.track{height:11px;background:#344254;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#a77b35,#f2d99b);border-radius:20px;transition:width .3s}
+.progress-meta,.row{display:flex;justify-content:space-between;gap:12px}.progress-meta{font-size:12px;color:var(--muted);margin-top:9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff0c;border:1px solid #ffffff12;padding:12px;border-radius:13px}.stat label{display:block;color:#b7c3d0;font-size:12px}.stat strong{display:block;font-size:29px;margin-top:2px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}
+.clock{text-align:center;color:#c2cbd5;font-size:12px;margin-top:15px}
+.panel{background:var(--panel);padding:17px}.panel h2{font-size:17px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:12px 0}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}.checked-swatch{background:var(--gold)}.empty-swatch{border:1px solid #637184}
+.month{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:11px;background:#ffffff04}
+.month-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.month-name{font-weight:700;font-size:14px}.month-count{font-size:12px;color:var(--muted);margin-top:2px}
+.month-pct{font-weight:700;color:var(--gold);font-size:13px}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekday{text-align:center;font-size:10px;color:var(--muted);padding-bottom:3px}
+.day{border:1px solid #344254;background:#1b2939;color:#e9edf2;border-radius:8px;aspect-ratio:1;min-width:0;font-size:12px;font-weight:650;cursor:pointer}
+.day.checked{background:var(--gold);border-color:var(--gold);color:#171717}.day.today{outline:2px solid #f5e2b6;outline-offset:1px}.day:disabled{opacity:.25;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btn{border:1px solid var(--line);background:#1a293a;color:var(--white);padding:10px 13px;border-radius:10px;font-size:12px;cursor:pointer}.btn.primary{background:var(--gold);border-color:var(--gold);color:#171717;font-weight:750}.btn.danger{color:#ffaaaa}
+.summary-row{margin:12px 0}.summary-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#dce2e8}
+footer{text-align:center;padding:14px 0;color:var(--muted);font-size:12px}footer strong{display:block;color:var(--gold);font-size:17px;letter-spacing:2px;margin-bottom:6px}
+@media(min-width:600px){main{padding-top:35px}.hero{padding:26px}.grid{gap:8px}.day{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="top"><div><div class="eyebrow">PERSONAL MISSION · 2026—2027</div><div class="heading">เส้นทางสู่วันติดยศ</div><div class="sub">นักเรียนนายสิบตำรวจ · 365 DAYS</div></div><div class="medal">🎖️</div></div>
+ <div class="progress"><div class="sub">ความสำเร็จจากวันที่ติ๊กแล้ว</div><div class="percent"><span id="percent">0.0</span><small>%</small></div><div class="track" style="margin-top:17px"><div class="fill" id="bar"></div></div><div class="progress-meta"><span id="doneLabel">0 วัน</span><span>365 วัน</span></div></div>
+ <div class="stats"><div class="stat"><label>เหลือถึงวันจบ</label><strong class="gold" id="remaining">---</strong><label>วัน</label></div><div class="stat"><label>ติ๊กสำเร็จแล้ว</label><strong id="doneCount">0</strong><label>จาก 365 วัน</label></div></div>
+ <div class="clock" id="countdown">กำลังคำนวณเวลาถอยหลัง…</div>
+</section>
+<section class="panel">
+ <h2>ปฏิทินภารกิจ</h2><div class="hint">แตะวันที่เพื่อทำเครื่องหมาย ✓ แตะซ้ำเพื่อยกเลิก</div>
+ <div class="legend"><span><i class="swatch checked-swatch"></i>ติ๊กแล้ว</span><span><i class="swatch empty-swatch"></i>ยังไม่ติ๊ก</span><span>กรอบสีทอง = วันนี้</span></div>
+ <div id="calendar"></div>
+ <div class="toolbar"><button class="btn" id="showAll">แสดงทุกเดือน</button><button class="btn" id="showCurrent">ไปเดือนปัจจุบัน</button></div>
+</section>
+<section class="panel"><h2>สรุปความสำเร็จรายเดือน</h2><div class="hint">จำนวนวันที่ติ๊กสำเร็จในแต่ละเดือน</div><div id="monthlySummary"></div></section>
+<section class="panel">
+ <h2>จัดการข้อมูล</h2><div class="hint">ข้อมูลบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้โดยอัตโนมัติ</div>
+ <div class="toolbar"><button class="btn primary" id="markPast">ติ๊กวันที่ผ่านมา</button><button class="btn danger" id="reset">รีเซ็ตข้อมูลทั้งหมด</button></div>
+</section>
+<footer><strong>อดทน · มีวินัย · ไปให้ถึง</strong>1 กรกฎาคม 2569 — 30 มิถุนายน 2570<br>NST · THE FINISH LINE</footer>
+</main>
+<script>
+(()=>{
+const KEY='nst365-checklist-v1';
+const start=new Date(2026,6,1),finish=new Date(2027,5,30);
+const monthNames=['กรกฎาคม 2569','สิงหาคม 2569','กันยายน 2569','ตุลาคม 2569','พฤศจิกายน 2569','ธันวาคม 2569','มกราคม 2570','กุมภาพันธ์ 2570','มีนาคม 2570','เมษายน 2570','พฤษภาคม 2570','มิถุนายน 2570'];
+const shortNames=['ก.ค. 69','ส.ค. 69','ก.ย. 69','ต.ค. 69','พ.ย. 69','ธ.ค. 69','ม.ค. 70','ก.พ. 70','มี.ค. 70','เม.ย. 70','พ.ค. 70','มิ.ย. 70'];
+const $=id=>document.getElementById(id);
+let marks={};let filter=-1;
+try{marks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){marks={}}
+const dates=Array.from({length:365},(_,i)=>{const d=new Date(2026,6,1+i);return {d,key:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,month:(d.getMonth()+6)%12}});
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(marks))}catch(e){alert('ไม่สามารถบันทึกข้อมูลในเบราว์เซอร์นี้ได้')}};
+function updateStats(){
+ const count=dates.filter(x=>marks[x.key]).length,now=new Date(),t=today();
+ $('percent').textContent=(count/365*100).toFixed(1);
+ $('bar').style.width=(count/365*100)+'%';
+ $('doneLabel').textContent=count+' วัน';$('doneCount').textContent=count;
+ $('remaining').textContent=Math.max(0,Math.ceil((new Date(2027,6,1)-t)/86400000));
+ let ms=new Date(2027,6,1)-now;
+ if(now<start)$('countdown').textContent='ภารกิจจะเริ่มวันที่ 1 กรกฎาคม 2569';
+ else if(ms<=0)$('countdown').textContent='ครบกำหนดภารกิจแล้ว';
+ else{let s=Math.floor(ms/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;$('countdown').textContent=`นับถอยหลัง ${dd} วัน ${String(hh).padStart(2,'0')} ชม. ${String(mm).padStart(2,'0')} นาที ${String(ss).padStart(2,'0')} วินาที`;}
+}
+function renderCalendar(){
+ const host=$('calendar');host.innerHTML='';
+ for(let m=0;m<12;m++){
+  if(filter!==-1&&filter!==m)continue;
+  const arr=dates.filter(x=>x.month===m),done=arr.filter(x=>marks[x.key]).length;
+  const section=document.createElement('div');section.className='month';
+  const head=document.createElement('div');head.className='month-head';
+  head.innerHTML=`<div><div class="month-name">${monthNames[m]}</div><div class="month-count">${done} / ${arr.length} วัน</div></div><div class="month-pct">${Math.round(done/arr.length*100)}%</div>`;
+  section.appendChild(head);
+  const grid=document.createElement('div');grid.className='grid';
+  ['อา','จ','อ','พ','พฤ','ศ','ส'].forEach(x=>{const w=document.createElement('div');w.className='weekday';w.textContent=x;grid.appendChild(w)});
+  for(let i=0;i<arr[0].d.getDay();i++){const blank=document.createElement('div');grid.appendChild(blank)}
+  arr.forEach(x=>{
+   const b=document.createElement('button');b.className='day'+(marks[x.key]?' checked':'')+(x.d.getTime()===today().getTime()?' today':'');
+   b.textContent=marks[x.key]?'✓':x.d.getDate();b.title=x.d.toLocaleDateString('th-TH');
+   b.setAttribute('aria-label',b.title+(marks[x.key]?' ติ๊กแล้ว':' ยังไม่ติ๊ก'));
+   b.addEventListener('click',()=>{if(marks[x.key])delete marks[x.key];else marks[x.key]=true;persist();render()});
+   grid.appendChild(b);
+  });
+  section.appendChild(grid);host.appendChild(section);
+ }
+}
+function renderSummary(){
+ const host=$('monthlySummary');host.innerHTML='';
+ for(let m=0;m<12;m++){
+  const arr=dates.filter(x=>x.month===m),n=arr.filter(x=>marks[x.key]).length;
+  const row=document.createElement('div');row.className='summary-row';
+  row.innerHTML=`<div class="summary-label"><span>${shortNames[m]}</span><span>${n}/${arr.length} วัน</span></div><div class="track"><div class="fill" style="width:${n/arr.length*100}%"></div></div>`;
+  host.appendChild(row);
+ }
+}
+function render(){updateStats();renderCalendar();renderSummary()}
+$('showAll').onclick=()=>{filter=-1;renderCalendar()};
+$('showCurrent').onclick=()=>{const n=today();filter=(n.getMonth()+6)%12;renderCalendar()};
+$('markPast').onclick=()=>{if(!confirm('ต้องการติ๊กวันที่ตั้งแต่ 1 ก.ค. 2569 จนถึงวันนี้ทั้งหมดหรือไม่?'))return;const t=today();dates.forEach(x=>{if(x.d<t)marks[x.key]=true});persist();render()};
+$('reset').onclick=()=>{if(!confirm('ยืนยันลบเครื่องหมายที่ติ๊กไว้ทั้งหมดหรือไม่? การกระทำนี้ย้อนกลับไม่ได้'))return;marks={};persist();render()};
+render();setInterval(updateStats,1000);
+})();
+</script>
+</body>
+</html>
